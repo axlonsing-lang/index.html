@@ -1,0 +1,327 @@
+/* ===== Variables & base ===== */
+:root {
+  --p: #5b3df5;
+  --d: #1b1464;
+  --a: #ff5d7a;
+  --g: #2ec4b6;
+  --bg: #f6f5ff;
+  --t: #1d1d2b;
+  --c: #fff;
+  --h: #1b1464;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--t);
+  line-height: 1.65;
+}
+header {
+  background: var(--d);
+  color: #fff;
+  padding: 14px 5%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.brand img {
+  width: 70px;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 16px;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+nav a:hover,
+nav a.on {
+  background: var(--p);
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 28px ;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.hero img {
+  width: 100%;
+  border-radius: 18px;
+}
+h1 {
+  color: var(--h);
+  font-size: 2.3rem;
+  color: var(--d);
+  line-height: 1.2;
+}
+h2 {
+  color: var(--p);
+  margin-top: 40px;
+  border-bottom: 3px solid var(--g);
+  display: inline-block;
+}
+.btn {
+  display: inline-block;
+  background: var(--a);
+  color: #000;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+.btn:hover {
+  background: var(--g);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--c);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 14px #5b3df522;
+  border-top: 5px solid var(--p);
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--c);
+}
+th,
+td {
+  padding: 10px;
+  border: 1px solid #d9d6f5;
+  text-align: left;
+}
+th {
+  background: var(--d);
+  color: #fff;
+}
+details {
+  background: var(--c);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 8px 0;
+  border-left: 5px solid var(--g);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sim {
+  background: var(--d);
+  color: #fff;
+  border-radius: 18px;
+  padding: 24px;
+}
+.sim h3 {
+  margin-top: 0;
+  color: #ffd166;
+}
+.chat {
+  background: #2b2488;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+.sim input,
+.pledge input.hid {
+  position: absolute;
+  opacity: 0;
+}
+.choices label {
+  display: block;
+  background: var(--c);
+  color: var(--t);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.choices label:hover {
+  outline: 3px solid var(--g);
+}
+.out {
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 12px;
+  color: #000;
+}
+.bad {
+  background: #ffb3c1;
+}
+.mid {
+  background: #ffe29a;
+}
+.good {
+  background: #a8f0e6;
+}
+.sim:has(input:nth-of-type(1):checked) .o1,
+.sim:has(input:nth-of-type(2):checked) .o2,
+.sim:has(input:nth-of-type(3):checked) .o3 {
+  display: block;
+}
+.sim:has(#c1:checked) [for="c1"],
+.sim:has(#c2:checked) [for="c2"],
+.sim:has(#c3:checked) [for="c3"] {
+  outline: 4px solid #ffd166;
+}
+.pledge {
+  background: var(--c);
+  border: 3px dashed var(--p);
+  border-radius: 16px;
+  padding: 18px;
+}
+.pledge label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.pledge input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--p);
+  margin-right: 8px;
+}
+.badge {
+  display: none;
+  background: linear-gradient(135deg, #ffd166, #ff5d7a);
+  color: #000;
+  text-align: center;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-top: 14px;
+}
+.pledge:not(:has(input:not(:checked))) .badge {
+  display: block;
+}
+footer {
+  background: var(--d);
+  color: #fff;
+  text-align: center;
+  padding: 22px 5%;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+footer a,
+.ref a {
+  color: #ffd166;
+}
+.ref a {
+  color: var(--p);
+}
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  nav a {
+    margin: 0 6px 0 0;
+  }
+}
+
+/* ===== NEW: dark mode switch (pure CSS) ===== */
+.tgl {
+  position: absolute;
+  opacity: 0;
+}
+.mode {
+  cursor: pointer;
+  background: var(--a);
+  color: #000;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-left: 16px;
+}
+.tgl:focus-visible ~ header .mode {
+  outline: 3px solid #ffd166;
+}
+:root:has(#dark:checked) {
+  --bg: #12112b;
+  --t: #ecebff;
+  --c: #1f1d4d;
+  --h: #ffffff;
+  --p: #9b87ff;
+}
+:root:has(#dark:checked) th {
+  background: #3a33a8;
+}
+:root:has(#dark:checked) .choices label,
+:root:has(#dark:checked) .out {
+  color: #000;
+}
+:root:has(#dark:checked) .choices label {
+  background: #ecebff;
+}
+
+/* ===== NEW: banter vs bullying, help box, build note ===== */
+.help {
+  background: #a8f0e6;
+  color: #000;
+  border-radius: 16px;
+  padding: 18px 22px;
+  border-left: 8px solid var(--g);
+}
+.help a {
+  color: #1b1464;
+}
+.built {
+  background: var(--c);
+  border: 2px solid var(--p);
+  border-radius: 14px;
+  padding: 6px 20px 14px;
+}
+.verdict-b {
+  color: #c0213d;
+  font-weight: 700;
+}
+.verdict-ok {
+  color: #0a7d6e;
+  font-weight: 700;
+}
+
+/* ===== NEW: campus background on Home hero ===== */
+.hero.campus {
+  background: linear-gradient(rgba(10, 60, 40, 0.78), rgba(27, 20, 100, 0.82)), url("images/campus.jpg") center / cover no-repeat;
+  color: #fff;
+  padding: 40px 32px;
+  border-radius: 20px;
+}
+.hero.campus h1 { color: #fff; }
+.brand img { border-radius: 50%; background: #fff; }
